@@ -1,0 +1,140 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Fixed-parameter (1-1/e-ε)-approximation for submodular maximization over matchoids"
+  description: >-
+    A Lean 4 and Mathlib formalization of a fixed-parameter approximation algorithm for
+    maximizing a nonnegative submodular set function, given by a value oracle, over the feasible
+    sets of size exactly k of a t-matchoid (a family of matroids in which every element lies in
+    at most t ground sets; this includes the intersection of t matroids). The main theorem
+    states that for 0 < ε < 1 the algorithm returns a feasible set of size k whose value is at
+    least (1 - 1/e - ε) times the value of every feasible set of size k, and that it uses
+    n · 2^{O((tk²/ε) log(tk/ε))} oracle queries in an explicit query-counting cost model, with an
+    explicit bound on the number of value and independence queries and no linear programs. The
+    development includes deterministic q-candidate sets for unions of flats (the procedures Rep
+    and Peel, their correctness and a size bound of ((t+1)kq+2)^{2(t+1)k} via a potential
+    argument), a counting lemma for random feasible sets, and the restart-free branching search
+    with a reserve set and its analysis.
+  # Tanmay Inamdar directed the formalization; all Lean code was written by an AI agent
+  # (see automation).
+  authors:
+    - "Tanmay Inamdar"
+    - "Claude Opus 5.5 (Anthropic), AI coding agent"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tanmay Inamdar"
+
+classification:
+  arxiv: ["cs.DS", "math.CO"]
+  msc2020: ["68W25", "90C27", "05B35", "68Q27"]
+
+sources:
+  - title: >-
+      A (1-1/e-ε) FPT approximation for nonnegative submodular maximization with an exact
+      cardinality constraint over t-matchoids, with query complexity
+      n · 2^{O((tk²/ε) log(tk/ε))} (Theorem 1.1 of an unpublished manuscript)
+    type: original-proof
+    relationship: other
+    authors:
+      - "Tanmay Inamdar"
+    note: >-
+      The result is Theorem 1.1 of the manuscript "A (1-1/e-ε) FPT Approximation for
+      Submodular Maximization over Matroid Intersections, and Applications" (Tanmay Inamdar,
+      2026), not yet published. The formalization was written alongside the manuscript and
+      follows its Sections 3 to 6. The manuscript's provenance statement describes the AI
+      assistance used in obtaining the results.
+    author_endorsement: participated
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: Theorem 1.1 of the manuscript for nonnegative submodular f, t-matchoids, k ≥ 1
+    and 0 < ε < 1, with λ = ⌈4/ε⌉ and q as in Lemma 5.1 (theorem_1_1), and its query
+    complexity in a cost model where each value query and each independence query costs one
+    step and all other computation is free (theorem_1_1_time); the bound is explicit and
+    asymptotically n · 2^{O((tk²/ε) log(tk/ε))}. All lemmas of Sections 3 to 6 that the proof
+    uses are formalized. Not formalized: the corollaries for monotone f and for size at most k,
+    the applications (knapsack constraints, fairness, clustering, Max-SAT), and the hardness and
+    tightness discussion. Running times are counted in oracle queries only; bit complexity of
+    arithmetic is outside the model. The library also contains earlier versions of the
+    algorithm (with restarts and with (d,δ)-representative sets) whose lemmas are partly
+    reused; their theorems are proved but are not advertised.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        All Lean code was written by Claude Opus 5.5 running as a coding agent in Claude Code
+        (cloud container with the Lean toolchain and Mathlib, CPU only), compiling with lake and
+        reading compiler errors; no other proof automation beyond Lean and Mathlib tactics.
+        Tanmay Inamdar directed the work, chose the statements and cost model, and supplied the
+        mathematical source (the manuscript).
+      cost:
+        wall_time: "about two days of agent sessions (December 25-26, 2026)"
+        spend_usd: "subscription-based"
+        hardware: "cloud container, CPU only"
+      prompting_notes: >-
+        Natural-language requests such as "formalize the main results, not the applications",
+        "formalize the running time as well, counting an oracle query as one step", and "use
+        the newer candidate-set construction"; the agent kept the Lean development in sync with
+        successive revisions of the manuscript.
+  spend_usd: "subscription-based"
+  notes: >-
+    The mathematical content is that of the manuscript. The formalization, including all
+    definitions, statements and proofs, was produced by an AI agent under the direction of
+    Tanmay Inamdar, who did not write any of the Lean code.
+
+fidelity:
+  divergences: >-
+    Known divergences from the manuscript, none of which weakens Theorem 1.1: the procedure Rep
+    inside the residual matchoid is run with the rank bound s = k - |A| (the size bound is
+    monotone in the rank); Lemma 4.7 is stated for sets B of size at most k (manuscript: k - 1)
+    and part (ii) for a uniform distribution over a finite index set, which is the only case the
+    algorithm uses; Peel picks the first qualifying descriptor in a fixed order; the weights
+    average over all λ^s outcomes (2λ^s value queries per element, manuscript 2λ^{s-1}); the
+    search tree is bounded by (Q+2)^{kλ} nodes (manuscript 2(Q+1)^{kλ}) and a leaf feasibility
+    test by tn queries (manuscript O(tk)); the algorithm returns a set of maximum value among
+    the examined sets that are feasible and have size k. The asymptotic running time is the
+    same as in the manuscript.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The AI agent compared the advertised statements in Challenge.lean with Theorem 1.1 of the
+    manuscript and its running-time paragraph, and checked the development against each
+    revision of the manuscript (see STATUS.md). lake comparator accepts the solution with the
+    Lean kernel, nanoda and con-ron, using only propext, Quot.sound and Classical.choice. No
+    human has reviewed the Lean statements or the development yet.
+
+alignment:
+  namespace: "MatchoidFPT"
+  statements:
+    - source: "Theorem 1.1 (approximation guarantee)"
+      lean: "MatchoidFPT.theorem_1_1"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Proved in Solution.lean from MatchoidFPT.Matchoid.theorem_1_1 (module
+        MatchoidFPT.ExactMain). The algorithm MatchoidFPT.Matchoid.xalgorithm and every
+        definition it uses are stated in Challenge.lean.
+    - source: "Theorem 1.1 (running time)"
+      lean: "MatchoidFPT.theorem_1_1_time"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Proved in Solution.lean from MatchoidFPT.Matchoid.theorem_1_1_time (module
+        MatchoidFPT.ExactCost). States the same guarantee for the query-counted program
+        xalgorithmC together with an explicit bound on its number of oracle queries.
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib (in particular Mathlib's matroid library), and checked with lake
+  comparator. Starting point: the PalomarTemplate repository.
