@@ -84,6 +84,12 @@ jobs:
           persist-credentials: false
       - name: Check Lean source requirements before builds
         run: python3 scripts/check-lean-sources.py
+      - name: Free disk space for the Lean toolchain and Mathlib cache
+        # The Lean v4.37.1 toolchain and the Mathlib cache do not fit on a
+        # default ubuntu-latest runner together with lean-action's .lake cache.
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
       - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
         with:
           build: true
@@ -98,6 +104,12 @@ jobs:
           persist-credentials: false
       - name: Check Lean source requirements before builds
         run: python3 scripts/check-lean-sources.py
+      - name: Free disk space for the Lean toolchain and Mathlib cache
+        # The Lean v4.37.1 toolchain and the Mathlib cache do not fit on a
+        # default ubuntu-latest runner together with lean-action's .lake cache.
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
       - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
         with:
           build: false
@@ -124,6 +136,12 @@ jobs:
           persist-credentials: false
       - name: Check Lean source requirements before builds
         run: python3 scripts/check-lean-sources.py
+      - name: Free disk space for the Lean toolchain and Mathlib cache
+        # The Lean v4.37.1 toolchain and the Mathlib cache do not fit on a
+        # default ubuntu-latest runner together with lean-action's .lake cache.
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
       - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
         with:
           build: false
