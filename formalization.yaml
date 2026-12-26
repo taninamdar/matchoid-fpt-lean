@@ -16,11 +16,10 @@ project:
     and Peel, their correctness and a size bound of ((t+1)kq+2)^{2(t+1)k} via a potential
     argument), a counting lemma for random feasible sets, and the restart-free branching search
     with a reserve set and its analysis.
-  # Tanmay Inamdar directed the formalization; all Lean code was written by an AI agent
-  # (see automation).
+  # Palomar reserves authors for humans. Tanmay Inamdar directed the formalization; all
+  # Lean code was written by an AI agent, credited under automation.
   authors:
     - "Tanmay Inamdar"
-    - "Claude Opus 5.5 (Anthropic), AI coding agent"
   license: "Apache-2.0"
   responsible_maintainers:
     - "Tanmay Inamdar"
@@ -105,7 +104,7 @@ fidelity:
     same as in the manuscript.
 
 review:
-  status: "self-assessed"
+  status: "unchecked"
   reviewers:
     - "none"
   notes: >-
